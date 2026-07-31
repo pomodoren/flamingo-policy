@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flamingo Policy Simulator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <h1>Flamingo Policy Simulator</h1>
+        <p class="subtitle">
+          Start with the policies you want. First see their potential and implementation gap.
+          Then build a government capable of delivering them.
+        </p>
+      </div>
+      <span class="badge">Prototype v0.3</span>
+    </header>
+
+    <section class="journey" aria-label="Simulation steps">
+      <div class="journey-step active">
+        <span>1</span>
+        <div>
+          <strong>Choose policies</strong>
+          <small>What should change?</small>
+        </div>
+      </div>
+      <div class="journey-arrow">→</div>
+      <div class="journey-step">
+        <span>2</span>
+        <div>
+          <strong>See the results</strong>
+          <small>What could happen?</small>
+        </div>
+      </div>
+      <div class="journey-arrow">→</div>
+      <div class="journey-step">
+        <span>3</span>
+        <div>
+          <strong>Build the government</strong>
+          <small>Who can deliver it?</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage stage-policies">
+      <div class="stage-heading">
+        <div>
+          <span class="stage-kicker">Step 1</span>
+          <h2>Choose a policy package</h2>
+          <p class="helper">
+            Select the reforms you believe should be implemented. The simulator will first show
+            their theoretical potential before considering government capacity.
+          </p>
+        </div>
+      </div>
+
+      <div class="policy-stage-grid">
+        <section class="panel">
+          <div id="policyList" class="policy-list policy-list-wide"></div>
+        </section>
+
+        <aside class="stack">
+          <section class="panel stack">
+            <div class="budget-row">
+              <strong>Annual policy cost</strong>
+              <strong id="annualCost">€0m</strong>
+            </div>
+            <div class="budget-track">
+              <div id="budgetFill" class="budget-fill"></div>
+            </div>
+            <div class="budget-row small">
+              <span>Available policy budget</span>
+              <span id="budgetLabel">€300m</span>
+            </div>
+            <div id="budgetStatus"></div>
+          </section>
+
+          <section class="panel">
+            <h3 class="section-title">Starting conditions</h3>
+            <p class="helper">
+              These conditions affect implementation before the government formation is considered.
+            </p>
+            <div id="conditionList" class="condition-list"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stage stage-results">
+      <div class="stage-heading">
+        <div>
+          <span class="stage-kicker">Step 2</span>
+          <h2>See the potential and the gap</h2>
+          <p class="helper">
+            The package may be strong on paper, but governance conditions and government organisation
+            determine how much of that potential becomes real.
+          </p>
+        </div>
+      </div>
+
+      <div class="results-layout">
+        <section class="stack">
+          <section class="panel stack">
+            <div class="year-row">
+              <div>
+                <h3 class="section-title">Move through time</h3>
+                <div class="small">Selected year</div>
+              </div>
+              <strong id="selectedYear" class="selected-year">2031</strong>
+            </div>
+
+            <div class="timeline">
+              <input id="yearSlider" type="range" min="2027" max="2037" value="2031" step="1" />
+              <div class="timeline-labels">
+                <span>2027</span>
+                <span>2032</span>
+                <span>2037</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="summary-grid" id="summaryGrid"></section>
+
+          <section class="panel stack">
+            <div>
+              <h3 class="section-title">Potential versus achieved</h3>
+              <div class="legend">
+                <span class="actual">Achieved</span>
+                <span class="potential">Potential</span>
+              </div>
+            </div>
+            <div id="metrics" class="metrics"></div>
+          </section>
+
+          <section class="callout">
+            <strong>What is happening?</strong>
+            <p id="explanation"></p>
+          </section>
+        </section>
+
+        <aside class="stack">
+          <section class="panel stack">
+            <div>
+              <h3 class="section-title">Outcome profile</h3>
+              <p class="helper">The shape of the selected policy package in the chosen year.</p>
+            </div>
+            <div class="radar-wrap">
+              <svg id="outcomesRadar" viewBox="0 0 420 420" role="img"></svg>
+            </div>
+          </section>
+
+          <section class="panel stack">
+            <div>
+              <h3 class="section-title">Governance conditions</h3>
+              <p class="helper">Starting conditions compared with the selected year.</p>
+            </div>
+            <div class="radar-wrap">
+              <svg id="conditionsRadar" viewBox="0 0 420 420" role="img"></svg>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3 class="section-title">The implementation gap</h3>
+            <ul id="lossList" class="loss-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stage stage-government">
+      <div class="stage-heading solution-heading">
+        <div>
+          <span class="stage-kicker">Step 3</span>
+          <h2>Build the government as the solution</h2>
+          <p class="helper">
+            The policy package has already exposed its needs and weaknesses. Now organise the ministries
+            to improve policy coverage and close the implementation gap.
+          </p>
+        </div>
+        <div id="formationStatus"></div>
+      </div>
+
+      <div class="government-layout">
+        <section class="panel field-panel">
+          <div class="field-intro">
+            <strong>Government formation</strong>
+            <span class="small">Move ministries between strategic roles using the selectors.</span>
+          </div>
+          <div id="footballField" class="football-field" aria-label="Government football formation"></div>
+        </section>
+
+        <aside class="stack">
+          <section class="panel coverage-panel">
+            <h3>Policy coverage</h3>
+            <p class="helper">
+              The score shows whether the selected ministries and positions match the requirements
+              of each chosen policy.
+            </p>
+            <div id="coverageList" class="coverage-list"></div>
+          </section>
+
+          <section class="panel solution-note">
+            <span class="badge">Government as delivery system</span>
+            <p>
+              Changing the formation does not alter the policy's theoretical potential.
+              It changes how much of that potential can actually be implemented.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
