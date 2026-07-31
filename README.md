@@ -1,62 +1,40 @@
-# Flamingo Policy Simulator — Policy-first prototype
+# Simulatori i Politikave Flamingo — Versioni në shqip
 
-This version follows a three-step user journey:
+Ky version ndjek një rrjedhë me tre hapa:
 
-1. **Choose policies**
-2. **See their potential results and implementation gap**
-3. **Build the government as the delivery solution**
+1. **Zgjidh politikat**
+2. **Shiko potencialin, rezultatet dhe hendekun e zbatimit**
+3. **Organizo qeverinë si sistem zbatimi**
 
-## File structure
+## Struktura e skedarëve
 
-- `index.html` — policy-first page structure
-- `styles.css` — full application styling
-- `data.js` — policies, ministries, indicators, conditions and formation data
-- `engine.js` — time, budget, governance and impact calculations
-- `team.js` — ministry formation and policy-coverage calculations
-- `viewer.js` — interface rendering and interactions
+- `index.html` — struktura e faqes
+- `styles.css` — paraqitja vizuale
+- `data.js` — politikat, ministritë, treguesit, kushtet dhe formacionet
+- `engine.js` — llogaritjet për kohën, buxhetin, qeverisjen dhe ndikimin
+- `team.js` — logjika e formacioneve dhe mbështetjes institucionale
+- `viewer.js` — ndërfaqja dhe ndërveprimet
 
-## Core concept
+## Konfigurimet e qeverisë
 
-Policies define **what the country wants to achieve**.
+- Qeveri e Balancuar `4-3-3`
+- Qeveri Sociale `4-4-2`
+- Qeveri Zhvillimore `3-4-3`
+- Qeveri e Reformave `5-3-2`
 
-The initial results section shows:
+Institucionet që nuk janë pjesë e formacionit kryesor shfaqen te **Institucionet në pritje**.
+Ato mbeten pjesë e shtetit, por kontribuojnë me koeficient më të ulët.
 
-- theoretical policy potential;
-- achieved results;
-- governance constraints;
-- the implementation gap.
+## Nisja lokale
 
-The football-government section comes afterwards. It is presented as the mechanism for improving delivery:
-
-- ministries are players;
-- positions represent strategic roles;
-- every policy requires one main ministry and several supporting ministries;
-- the formation changes delivery effectiveness, not theoretical policy potential.
-
-## Run locally
-
-Because JavaScript modules are used, run a local server:
+Meqë projekti përdor module JavaScript, ekzekuto:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open:
+Pastaj hap:
 
 ```text
 http://localhost:8000
 ```
-
-
-## Multiple government configurations
-
-Available configurations:
-
-- Balanced `4-3-3`
-- Social `4-4-2`
-- Development `3-4-3`
-- Reform `5-3-2`
-
-Changing the configuration resets the starting eleven to a formation-specific default.
-
-All ministries not assigned to a starting position appear on the **substitutes bench**. They remain available to the state but contribute at the reduced `bench` multiplier.

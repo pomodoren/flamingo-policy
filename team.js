@@ -83,10 +83,10 @@ export function overallTeamMultiplier(formationId, formation, selectedPolicyIds)
 }
 
 export function policyCoverageLabel(effectiveness) {
-  if (effectiveness >= 0.9) return "Strong coverage";
-  if (effectiveness >= 0.7) return "Good coverage";
-  if (effectiveness >= 0.5) return "Partial coverage";
-  return "Weak coverage";
+  if (effectiveness >= 0.9) return "Mbështetje shumë e lartë";
+  if (effectiveness >= 0.7) return "Mbështetje e lartë";
+  if (effectiveness >= 0.5) return "Mbështetje mesatare";
+  return "Mbështetje e ulët";
 }
 
 export function validateFormation(formation) {

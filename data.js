@@ -4,79 +4,79 @@ export const ANNUAL_BUDGET = 300;
 
 export const indicators = {
   public_finances: {
-    label: "Public finances",
+    label: "Financat publike",
     baseline: 55
   },
   public_services: {
-    label: "Public services",
+    label: "Shërbimet publike",
     baseline: 42
   },
   institutional_trust: {
-    label: "Institutional trust",
+    label: "Besimi tek institucionet",
     baseline: 32
   },
   long_term_resilience: {
-    label: "Long-term resilience",
+    label: "Qëndrueshmëria afatgjatë",
     baseline: 38
   }
 };
 
 export const conditions = {
   corruption_control: {
-    label: "Corruption control",
+    label: "Kontrolli i korrupsionit",
     value: 35,
     weight: 0.35,
-    lossLabel: "Corruption"
+    lossLabel: "Korrupsioni"
   },
   administrative_capacity: {
-    label: "Administrative capacity",
+    label: "Kapaciteti administrativ",
     value: 45,
     weight: 0.40,
-    lossLabel: "Weak administration"
+    lossLabel: "Administratë e dobët"
   },
   political_stability: {
-    label: "Political stability",
+    label: "Stabiliteti politik",
     value: 55,
     weight: 0.25,
-    lossLabel: "Political instability"
+    lossLabel: "Paqëndrueshmëri politike"
   }
 };
 
 export const ministries = [
-  { id: "finance", name: "Finance", capacity: 72 },
-  { id: "justice", name: "Justice", capacity: 58 },
-  { id: "interior", name: "Interior", capacity: 60 },
-  { id: "education", name: "Education", capacity: 62 },
-  { id: "health", name: "Health", capacity: 57 },
-  { id: "environment", name: "Environment", capacity: 45 },
-  { id: "economy", name: "Economy", capacity: 66 },
-  { id: "infrastructure", name: "Infrastructure", capacity: 63 },
-  { id: "digital", name: "Digitalisation", capacity: 68 },
-  { id: "social", name: "Social Protection", capacity: 55 },
-  { id: "local", name: "Local Government", capacity: 48 },
-  { id: "culture", name: "Culture", capacity: 52 },
-  { id: "foreign", name: "Foreign Affairs", capacity: 64 },
-  { id: "agriculture", name: "Agriculture", capacity: 54 },
-  { id: "housing", name: "Housing", capacity: 50 }
+  { id: "finance", name: "Financat", capacity: 72 },
+  { id: "justice", name: "Drejtësia", capacity: 58 },
+  { id: "interior", name: "Punët e Brendshme", capacity: 60 },
+  { id: "education", name: "Arsimi", capacity: 62 },
+  { id: "health", name: "Shëndetësia", capacity: 57 },
+  { id: "environment", name: "Mjedisi", capacity: 45 },
+  { id: "economy", name: "Ekonomia", capacity: 66 },
+  { id: "infrastructure", name: "Infrastruktura", capacity: 63 },
+  { id: "digital", name: "Digjitalizimi", capacity: 68 },
+  { id: "social", name: "Mbrojtja Sociale", capacity: 55 },
+  { id: "local", name: "Qeverisja Vendore", capacity: 48 },
+  { id: "culture", name: "Kultura", capacity: 52 },
+  { id: "foreign", name: "Punët e Jashtme", capacity: 64 },
+  { id: "agriculture", name: "Bujqësia", capacity: 54 },
+  { id: "housing", name: "Strehimi", capacity: 50 }
 ];
 
 export const formations = {
   "4-3-3": {
     id: "4-3-3",
-    name: "Balanced 4-3-3",
-    description: "Four protective institutions, three coordinators and three transformation priorities.",
+    name: "Qeveri e Balancuar 4-3-3",
+    description: "Katër institucione mbrojtëse, tre koordinuese dhe tre prioritete zhvillimore.",
     slots: [
-      { id: "gk", label: "Goalkeeper", role: "goalkeeper", x: 50, y: 88 },
-      { id: "def1", label: "Defence 1", role: "defence", x: 15, y: 68 },
-      { id: "def2", label: "Defence 2", role: "defence", x: 38, y: 66 },
-      { id: "def3", label: "Defence 3", role: "defence", x: 62, y: 66 },
-      { id: "def4", label: "Defence 4", role: "defence", x: 85, y: 68 },
-      { id: "mid1", label: "Midfield 1", role: "midfield", x: 25, y: 43 },
-      { id: "mid2", label: "Midfield 2", role: "midfield", x: 50, y: 38 },
-      { id: "mid3", label: "Midfield 3", role: "midfield", x: 75, y: 43 },
-      { id: "att1", label: "Attack 1", role: "attack", x: 20, y: 17 },
-      { id: "att2", label: "Attack 2", role: "attack", x: 50, y: 12 },
-      { id: "att3", label: "Attack 3", role: "attack", x: 80, y: 17 }
+      { id: "gk", label: "Stabiliteti fiskal", role: "goalkeeper", x: 50, y: 88 },
+      { id: "def1", label: "Mbrojtje 1", role: "defence", x: 15, y: 68 },
+      { id: "def2", label: "Mbrojtje 2", role: "defence", x: 38, y: 66 },
+      { id: "def3", label: "Mbrojtje 3", role: "defence", x: 62, y: 66 },
+      { id: "def4", label: "Mbrojtje 4", role: "defence", x: 85, y: 68 },
+      { id: "mid1", label: "Koordinim 1", role: "midfield", x: 25, y: 43 },
+      { id: "mid2", label: "Koordinim 2", role: "midfield", x: 50, y: 38 },
+      { id: "mid3", label: "Koordinim 3", role: "midfield", x: 75, y: 43 },
+      { id: "att1", label: "Zhvillim 1", role: "attack", x: 20, y: 17 },
+      { id: "att2", label: "Zhvillim 2", role: "attack", x: 50, y: 12 },
+      { id: "att3", label: "Zhvillim 3", role: "attack", x: 80, y: 17 }
     ],
     defaultFormation: {
       gk: "finance",
@@ -95,20 +95,20 @@ export const formations = {
 
   "4-4-2": {
     id: "4-4-2",
-    name: "Social 4-4-2",
-    description: "A wider midfield focused on public services, coordination and social delivery.",
+    name: "Qeveri Sociale 4-4-2",
+    description: "Një mesfushë më e gjerë, e fokusuar te shërbimet publike, koordinimi dhe politikat sociale.",
     slots: [
-      { id: "gk", label: "Goalkeeper", role: "goalkeeper", x: 50, y: 88 },
-      { id: "def1", label: "Defence 1", role: "defence", x: 15, y: 68 },
-      { id: "def2", label: "Defence 2", role: "defence", x: 38, y: 66 },
-      { id: "def3", label: "Defence 3", role: "defence", x: 62, y: 66 },
-      { id: "def4", label: "Defence 4", role: "defence", x: 85, y: 68 },
-      { id: "mid1", label: "Midfield 1", role: "midfield", x: 13, y: 40 },
-      { id: "mid2", label: "Midfield 2", role: "midfield", x: 38, y: 38 },
-      { id: "mid3", label: "Midfield 3", role: "midfield", x: 62, y: 38 },
-      { id: "mid4", label: "Midfield 4", role: "midfield", x: 87, y: 40 },
-      { id: "att1", label: "Attack 1", role: "attack", x: 35, y: 15 },
-      { id: "att2", label: "Attack 2", role: "attack", x: 65, y: 15 }
+      { id: "gk", label: "Stabiliteti fiskal", role: "goalkeeper", x: 50, y: 88 },
+      { id: "def1", label: "Mbrojtje 1", role: "defence", x: 15, y: 68 },
+      { id: "def2", label: "Mbrojtje 2", role: "defence", x: 38, y: 66 },
+      { id: "def3", label: "Mbrojtje 3", role: "defence", x: 62, y: 66 },
+      { id: "def4", label: "Mbrojtje 4", role: "defence", x: 85, y: 68 },
+      { id: "mid1", label: "Koordinim 1", role: "midfield", x: 13, y: 40 },
+      { id: "mid2", label: "Koordinim 2", role: "midfield", x: 38, y: 38 },
+      { id: "mid3", label: "Koordinim 3", role: "midfield", x: 62, y: 38 },
+      { id: "mid4", label: "Koordinim 4", role: "midfield", x: 87, y: 40 },
+      { id: "att1", label: "Zhvillim 1", role: "attack", x: 35, y: 15 },
+      { id: "att2", label: "Zhvillim 2", role: "attack", x: 65, y: 15 }
     ],
     defaultFormation: {
       gk: "finance",
@@ -127,20 +127,20 @@ export const formations = {
 
   "3-4-3": {
     id: "3-4-3",
-    name: "Development 3-4-3",
-    description: "More institutions are pushed forward to accelerate investment, growth and transformation.",
+    name: "Qeveri Zhvillimore 3-4-3",
+    description: "Më shumë institucione vendosen në role zhvillimore për të përshpejtuar investimet, rritjen dhe transformimin.",
     slots: [
-      { id: "gk", label: "Goalkeeper", role: "goalkeeper", x: 50, y: 88 },
-      { id: "def1", label: "Defence 1", role: "defence", x: 22, y: 66 },
-      { id: "def2", label: "Defence 2", role: "defence", x: 50, y: 64 },
-      { id: "def3", label: "Defence 3", role: "defence", x: 78, y: 66 },
-      { id: "mid1", label: "Midfield 1", role: "midfield", x: 12, y: 40 },
-      { id: "mid2", label: "Midfield 2", role: "midfield", x: 38, y: 38 },
-      { id: "mid3", label: "Midfield 3", role: "midfield", x: 62, y: 38 },
-      { id: "mid4", label: "Midfield 4", role: "midfield", x: 88, y: 40 },
-      { id: "att1", label: "Attack 1", role: "attack", x: 20, y: 15 },
-      { id: "att2", label: "Attack 2", role: "attack", x: 50, y: 11 },
-      { id: "att3", label: "Attack 3", role: "attack", x: 80, y: 15 }
+      { id: "gk", label: "Stabiliteti fiskal", role: "goalkeeper", x: 50, y: 88 },
+      { id: "def1", label: "Mbrojtje 1", role: "defence", x: 22, y: 66 },
+      { id: "def2", label: "Mbrojtje 2", role: "defence", x: 50, y: 64 },
+      { id: "def3", label: "Mbrojtje 3", role: "defence", x: 78, y: 66 },
+      { id: "mid1", label: "Koordinim 1", role: "midfield", x: 12, y: 40 },
+      { id: "mid2", label: "Koordinim 2", role: "midfield", x: 38, y: 38 },
+      { id: "mid3", label: "Koordinim 3", role: "midfield", x: 62, y: 38 },
+      { id: "mid4", label: "Koordinim 4", role: "midfield", x: 88, y: 40 },
+      { id: "att1", label: "Zhvillim 1", role: "attack", x: 20, y: 15 },
+      { id: "att2", label: "Zhvillim 2", role: "attack", x: 50, y: 11 },
+      { id: "att3", label: "Zhvillim 3", role: "attack", x: 80, y: 15 }
     ],
     defaultFormation: {
       gk: "finance",
@@ -159,20 +159,20 @@ export const formations = {
 
   "5-3-2": {
     id: "5-3-2",
-    name: "Reform 5-3-2",
-    description: "A protective institutional formation prioritising legality, oversight and implementation capacity.",
+    name: "Qeveri e Reformave 5-3-2",
+    description: "Një formacion institucional mbrojtës që prioritizon ligjshmërinë, mbikëqyrjen dhe kapacitetin e zbatimit.",
     slots: [
-      { id: "gk", label: "Goalkeeper", role: "goalkeeper", x: 50, y: 89 },
-      { id: "def1", label: "Defence 1", role: "defence", x: 10, y: 68 },
-      { id: "def2", label: "Defence 2", role: "defence", x: 30, y: 65 },
-      { id: "def3", label: "Defence 3", role: "defence", x: 50, y: 63 },
-      { id: "def4", label: "Defence 4", role: "defence", x: 70, y: 65 },
-      { id: "def5", label: "Defence 5", role: "defence", x: 90, y: 68 },
-      { id: "mid1", label: "Midfield 1", role: "midfield", x: 25, y: 38 },
-      { id: "mid2", label: "Midfield 2", role: "midfield", x: 50, y: 34 },
-      { id: "mid3", label: "Midfield 3", role: "midfield", x: 75, y: 38 },
-      { id: "att1", label: "Attack 1", role: "attack", x: 35, y: 14 },
-      { id: "att2", label: "Attack 2", role: "attack", x: 65, y: 14 }
+      { id: "gk", label: "Stabiliteti fiskal", role: "goalkeeper", x: 50, y: 89 },
+      { id: "def1", label: "Mbrojtje 1", role: "defence", x: 10, y: 68 },
+      { id: "def2", label: "Mbrojtje 2", role: "defence", x: 30, y: 65 },
+      { id: "def3", label: "Mbrojtje 3", role: "defence", x: 50, y: 63 },
+      { id: "def4", label: "Mbrojtje 4", role: "defence", x: 70, y: 65 },
+      { id: "def5", label: "Mbrojtje 5", role: "defence", x: 90, y: 68 },
+      { id: "mid1", label: "Koordinim 1", role: "midfield", x: 25, y: 38 },
+      { id: "mid2", label: "Koordinim 2", role: "midfield", x: 50, y: 34 },
+      { id: "mid3", label: "Koordinim 3", role: "midfield", x: 75, y: 38 },
+      { id: "att1", label: "Zhvillim 1", role: "attack", x: 35, y: 14 },
+      { id: "att2", label: "Zhvillim 2", role: "attack", x: 65, y: 14 }
     ],
     defaultFormation: {
       gk: "finance",
@@ -203,8 +203,8 @@ export const DEFAULT_FORMATION_ID = "4-3-3";
 export const policies = [
   {
     id: "justice_reform",
-    name: "Justice reform",
-    description: "Courts, prosecution, enforcement and anti-corruption capacity.",
+    name: "Reforma në drejtësi",
+    description: "Gjykatat, prokuroria, zbatimi i ligjit dhe kapaciteti kundër korrupsionit.",
     annualCost: 80,
     delay: 1,
     yearsToFullEffect: 6,
@@ -224,8 +224,8 @@ export const policies = [
   },
   {
     id: "education",
-    name: "Education investment",
-    description: "Schools, teachers, vocational education and human capital.",
+    name: "Investim në arsim",
+    description: "Shkollat, mësuesit, arsimi profesional dhe kapitali njerëzor.",
     annualCost: 120,
     delay: 2,
     yearsToFullEffect: 8,
@@ -245,8 +245,8 @@ export const policies = [
   },
   {
     id: "health",
-    name: "Primary healthcare",
-    description: "Prevention, staffing, access and basic public health services.",
+    name: "Kujdesi shëndetësor parësor",
+    description: "Parandalimi, personeli, aksesi dhe shërbimet bazë të shëndetit publik.",
     annualCost: 100,
     delay: 0,
     yearsToFullEffect: 5,
@@ -266,8 +266,8 @@ export const policies = [
   },
   {
     id: "digital",
-    name: "Digital public services",
-    description: "Transparent workflows, interoperable registers and online services.",
+    name: "Shërbime publike digjitale",
+    description: "Procese transparente, regjistra të ndërveprueshëm dhe shërbime online.",
     annualCost: 45,
     delay: 1,
     yearsToFullEffect: 4,
@@ -287,8 +287,8 @@ export const policies = [
   },
   {
     id: "nature",
-    name: "Nature protection",
-    description: "Protected areas, restoration and long-term ecological resilience.",
+    name: "Mbrojtja e natyrës",
+    description: "Zonat e mbrojtura, restaurimi dhe qëndrueshmëria ekologjike afatgjatë.",
     annualCost: 35,
     delay: 1,
     yearsToFullEffect: 9,

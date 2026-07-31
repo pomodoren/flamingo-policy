@@ -14,7 +14,7 @@ import {
   clamp,
   annualPolicyCost,
   conditionValueAtYear,
-  potentialIndicatorValue,
+  potencialIndicatorValue,
   achievedIndicatorValue,
   scenarioSummary
 } from "./engine.js";
@@ -127,14 +127,14 @@ function renderSubstitutes() {
   const substitutes = substituteMinistries(formation);
 
   document.getElementById("substituteCount").textContent =
-    `${substitutes.length} waiting`;
+    `${substitutes.length} në pritje`;
 
   document.getElementById("substitutesList").innerHTML = substitutes
     .map(
       ministry => `
         <div class="substitute-chip">
           <strong>${ministry.name}</strong>
-          <span>Capacity ${ministry.capacity}</span>
+          <span>Kapaciteti ${ministry.capacity}</span>
         </div>
       `
     )
@@ -162,7 +162,7 @@ function renderFormation() {
 
     const emptyOption = document.createElement("option");
     emptyOption.value = "";
-    emptyOption.textContent = "Empty";
+    emptyOption.textContent = "Bosh";
     select.append(emptyOption);
 
     for (const ministry of ministries) {
@@ -190,7 +190,7 @@ function renderFormationStatus() {
   const status = document.getElementById("formationStatus");
 
   if (validation.isValid) {
-    status.innerHTML = `<span class="badge">Valid starting eleven</span>`;
+    status.innerHTML = `<span class="badge">Formacion i vlefshëm</span>`;
     return;
   }
 
@@ -200,7 +200,7 @@ function renderFormationStatus() {
 
   status.innerHTML = `
     <span class="badge danger">
-      Duplicate ministry assignment: ${names}
+      Ministri e përsëritur: ${names}
     </span>
   `;
 }
@@ -210,7 +210,7 @@ function renderCoverage() {
   const selected = policies.filter(policy => selectedPolicies.has(policy.id));
 
   if (!selected.length) {
-    container.innerHTML = `<p class="small">Select policies to see ministry coverage.</p>`;
+    container.innerHTML = `<p class="small">Zgjidh politikat për të parë mbështetjen institucionale.</p>`;
     return;
   }
 
@@ -223,7 +223,7 @@ function renderCoverage() {
         <div>
           <strong>${policy.name}</strong>
           <div class="small">
-            Main: ${ministryById(policy.mainMinistry)?.name || policy.mainMinistry}
+            Institucioni kryesor: ${ministryById(policy.mainMinistry)?.name || policy.mainMinistry}
           </div>
         </div>
         <div class="coverage-score">
@@ -247,11 +247,11 @@ function renderBudget() {
   fill.style.width = `${ratio}%`;
   fill.classList.toggle("over", cost > ANNUAL_BUDGET);
 
-  const remaining = ANNUAL_BUDGET - cost;
+  const të mbetura = ANNUAL_BUDGET - cost;
   document.getElementById("budgetStatus").innerHTML =
-    remaining >= 0
-      ? `<span class="badge">€${remaining}m remaining</span>`
-      : `<span class="badge danger">€${Math.abs(remaining)}m over budget</span>`;
+    të mbetura >= 0
+      ? `<span class="badge">€${të mbetura}m të mbetura</span>`
+      : `<span class="badge danger">€${Math.abs(të mbetura)}m mbi buxhet</span>`;
 }
 
 function renderSummary(year) {
@@ -268,14 +268,14 @@ function renderSummary(year) {
   });
 
   const cards = [
-    ["Policies selected", selectedPolicies.size],
-    ["Delivery capacity", `${Math.round(teamMultiplier * 100)}%`],
-    ["Governance conditions", Math.round(summary.governanceAverage)],
+    ["Politika të zgjedhura", selectedPolicies.size],
+    ["Kapaciteti i zbatimit", `${Math.round(teamMultiplier * 100)}%`],
+    ["Kushtet e qeverisjes", Math.round(summary.governanceAverage)],
     [
-      "Annual balance",
-      summary.remainingBudget >= 0
-        ? `+€${summary.remainingBudget}m`
-        : `−€${Math.abs(summary.remainingBudget)}m`
+      "Bilanci vjetor",
+      summary.të mbeturaBudget >= 0
+        ? `+€${summary.të mbeturaBudget}m`
+        : `−€${Math.abs(summary.të mbeturaBudget)}m`
     ]
   ];
 
@@ -302,8 +302,8 @@ function renderMetrics(year) {
     indicators
   )
     .map(([key, indicator]) => {
-      const potential = formatScore(
-        potentialIndicatorValue({
+      const potencial = formatScore(
+        potencialIndicatorValue({
           indicatorKey: key,
           year,
           selectedPolicyIds: selectedPolicies
@@ -323,10 +323,10 @@ function renderMetrics(year) {
         <div class="metric">
           <div class="metric-head">
             <strong>${indicator.label}</strong>
-            <span>${actual} achieved / ${potential} potential</span>
+            <span>${actual} realizuar / ${potencial} potencial</span>
           </div>
           <div class="dual-track">
-            <div class="potential" style="width:${potential}%"></div>
+            <div class="potencial" style="width:${potencial}%"></div>
             <div class="actual" style="width:${actual}%"></div>
           </div>
         </div>
@@ -359,7 +359,7 @@ function renderLosses(year) {
     .sort((a, b) => b.loss - a.loss);
 
   losses.push({
-    label: "Government formation",
+    label: "Konfigurimi i qeverisë",
     score: teamMultiplier * 100,
     loss: Math.max(0, 1 - teamMultiplier)
   });
@@ -371,7 +371,7 @@ function renderLosses(year) {
         <li class="loss-row">
           <div>
             <strong>${item.label}</strong>
-            <div class="small">Current condition: ${Math.round(item.score)} / 100</div>
+            <div class="small">Gjendja aktuale: ${Math.round(item.score)} / 100</div>
           </div>
           <strong>−${Math.round(item.loss * 100)} pts</strong>
         </li>
@@ -500,9 +500,9 @@ function renderRadars(year) {
     })
   );
 
-  const potentialValues = outcomeAxes.map(axis =>
+  const potencialValues = outcomeAxes.map(axis =>
     formatScore(
-      potentialIndicatorValue({
+      potencialIndicatorValue({
         indicatorKey: axis.key,
         year,
         selectedPolicyIds: selectedPolicies
@@ -523,9 +523,9 @@ function renderRadars(year) {
 
   drawRadar("outcomesRadar", outcomeAxes, [
     {
-      values: potentialValues,
-      className: "radar-area-potential",
-      pointClass: "radar-point-potential"
+      values: potencialValues,
+      className: "radar-area-potencial",
+      pointClass: "radar-point-potencial"
     },
     {
       values: achievedValues,
@@ -573,30 +573,30 @@ function renderExplanation(year) {
 
   if (!selectedPolicies.size) {
     element.textContent =
-      "Select at least one policy to see how the government team performs.";
+      "Zgjidh të paktën një politikë për të parë si funksionon ekipi qeveritar.";
     return;
   }
 
   if (cost > ANNUAL_BUDGET) {
     element.textContent =
-      "The selected policy package exceeds the annual budget before implementation capacity is considered.";
+      "Paketa e zgjedhur e politikave tejkalon buxhetin vjetor, edhe përpara se të merret parasysh kapaciteti i zbatimit.";
     return;
   }
 
   if (teamMultiplier < 0.55) {
     element.textContent =
-      "The selected policy package is not fully supported by the current government formation. Reorganise the ministries below to close the delivery gap.";
+      "Paketa e zgjedhur e politikave nuk mbështetet plotësisht nga konfigurimi aktual i qeverisë. Riorganizo ministritë më poshtë për të ngushtuar hendekun e zbatimit.";
     return;
   }
 
   if (year <= 2029) {
     element.textContent =
-      "The first years are dominated by setup costs, institutional work and coordination between ministries. Most benefits remain delayed.";
+      "Vitet e para dominohen nga kostot fillestare, puna institucionale dhe koordinimi ndërmjet ministrive. Shumica e përfitimeve shfaqen më vonë.";
     return;
   }
 
   element.textContent =
-    "The policy package defines the goal. Governance conditions and the government formation determine how much of that goal can be delivered. Reorganising ministries can improve achieved results without changing the policies themselves.";
+    "The policy package defines the goal. Kushtet e qeverisjes and the government formation determine how much of that goal can be delivered. Reorganising ministries can improve achieved results without changing the policies themselves.";
 }
 
 function renderResults() {

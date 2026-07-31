@@ -3,44 +3,44 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Flamingo Policy Simulator</title>
+  <title>Laboratori i Politikave Flamingo</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="shell">
     <header class="header">
       <div>
-        <h1>Flamingo Policy Simulator</h1>
+        <h1>Laboratori i Politikave Flamingo</h1>
         <p class="subtitle">
-          Start with the policies you want. First see their potential and implementation gap.
-          Then build a government capable of delivering them.
+          Zgjidh politikat që dëshiron. Fillimisht shiko potencialin e tyre dhe hendekun e zbatimit.
+          Më pas ndërto një qeveri të aftë për t'i realizuar ato.
         </p>
       </div>
-      <span class="badge">Prototype v0.3</span>
+      <span class="badge">Prototip v0.3</span>
     </header>
 
-    <section class="journey" aria-label="Simulation steps">
+    <section class="journey" aria-label="Hapat e simulimit">
       <div class="journey-step active">
         <span>1</span>
         <div>
-          <strong>Choose policies</strong>
-          <small>What should change?</small>
+          <strong>Zgjidh politikat</strong>
+          <small>Çfarë duhet të ndryshojë?</small>
         </div>
       </div>
       <div class="journey-arrow">→</div>
       <div class="journey-step">
         <span>2</span>
         <div>
-          <strong>See the results</strong>
-          <small>What could happen?</small>
+          <strong>Shiko rezultatet</strong>
+          <small>Çfarë mund të ndodhë?</small>
         </div>
       </div>
       <div class="journey-arrow">→</div>
       <div class="journey-step">
         <span>3</span>
         <div>
-          <strong>Build the government</strong>
-          <small>Who can deliver it?</small>
+          <strong>Organizo qeverinë</strong>
+          <small>Kush mund ta zbatojë?</small>
         </div>
       </div>
     </section>
@@ -48,11 +48,11 @@
     <section class="stage stage-policies">
       <div class="stage-heading">
         <div>
-          <span class="stage-kicker">Step 1</span>
-          <h2>Choose a policy package</h2>
+          <span class="stage-kicker">Hapi 1</span>
+          <h2>Zgjidh një paketë politikash</h2>
           <p class="helper">
-            Select the reforms you believe should be implemented. The simulator will first show
-            their theoretical potential before considering government capacity.
+            Zgjidh reformat që mendon se duhet të zbatohen. Simulatori do të tregojë fillimisht
+            potencialin e tyre teorik, përpara se të marrë parasysh kapacitetin e qeverisë.
           </p>
         </div>
       </div>
@@ -65,23 +65,23 @@
         <aside class="stack">
           <section class="panel stack">
             <div class="budget-row">
-              <strong>Annual policy cost</strong>
+              <strong>Kostoja vjetore e politikave</strong>
               <strong id="annualCost">€0m</strong>
             </div>
             <div class="budget-track">
               <div id="budgetFill" class="budget-fill"></div>
             </div>
             <div class="budget-row small">
-              <span>Available policy budget</span>
+              <span>Buxheti i politikave në dispozicion</span>
               <span id="budgetLabel">€300m</span>
             </div>
             <div id="budgetStatus"></div>
           </section>
 
           <section class="panel">
-            <h3 class="section-title">Starting conditions</h3>
+            <h3 class="section-title">Gjendja fillestare</h3>
             <p class="helper">
-              These conditions affect implementation before the government formation is considered.
+              Këto kushte ndikojnë zbatimin përpara se të merret parasysh konfigurimi i qeverisë.
             </p>
             <div id="conditionList" class="condition-list"></div>
           </section>
@@ -92,11 +92,11 @@
     <section class="stage stage-results">
       <div class="stage-heading">
         <div>
-          <span class="stage-kicker">Step 2</span>
-          <h2>See the potential and the gap</h2>
+          <span class="stage-kicker">Hapi 2</span>
+          <h2>Shiko potencialin dhe hendekun e zbatimit</h2>
           <p class="helper">
-            The package may be strong on paper, but governance conditions and government organisation
-            determine how much of that potential becomes real.
+            Paketa mund të jetë e fortë në teori, por kushtet e qeverisjes dhe organizimi i qeverisë
+            përcaktojnë sa prej këtij potenciali bëhet realitet.
           </p>
         </div>
       </div>
@@ -106,8 +106,8 @@
           <section class="panel stack">
             <div class="year-row">
               <div>
-                <h3 class="section-title">Move through time</h3>
-                <div class="small">Selected year</div>
+                <h3 class="section-title">Shiko zhvillimin në kohë</h3>
+                <div class="small">Viti i zgjedhur</div>
               </div>
               <strong id="selectedYear" class="selected-year">2031</strong>
             </div>
@@ -126,17 +126,17 @@
 
           <section class="panel stack">
             <div>
-              <h3 class="section-title">Potential versus achieved</h3>
+              <h3 class="section-title">Potenciali kundrejt rezultatit të arritur</h3>
               <div class="legend">
-                <span class="actual">Achieved</span>
-                <span class="potential">Potential</span>
+                <span class="actual">Rezultati i arritur</span>
+                <span class="potential">Potenciali</span>
               </div>
             </div>
             <div id="metrics" class="metrics"></div>
           </section>
 
           <section class="callout">
-            <strong>What is happening?</strong>
+            <strong>Çfarë po ndodh?</strong>
             <p id="explanation"></p>
           </section>
         </section>
@@ -144,8 +144,8 @@
         <aside class="stack">
           <section class="panel stack">
             <div>
-              <h3 class="section-title">Outcome profile</h3>
-              <p class="helper">The shape of the selected policy package in the chosen year.</p>
+              <h3 class="section-title">Profili i rezultateve</h3>
+              <p class="helper">Forma e paketës së politikave në vitin e zgjedhur.</p>
             </div>
             <div class="radar-wrap">
               <svg id="outcomesRadar" viewBox="0 0 420 420" role="img"></svg>
@@ -154,8 +154,8 @@
 
           <section class="panel stack">
             <div>
-              <h3 class="section-title">Governance conditions</h3>
-              <p class="helper">Starting conditions compared with the selected year.</p>
+              <h3 class="section-title">Kushtet e qeverisjes</h3>
+              <p class="helper">Gjendja fillestare compared with the selected year.</p>
             </div>
             <div class="radar-wrap">
               <svg id="conditionsRadar" viewBox="0 0 420 420" role="img"></svg>
@@ -163,7 +163,7 @@
           </section>
 
           <section class="panel">
-            <h3 class="section-title">The implementation gap</h3>
+            <h3 class="section-title">Hendeku i zbatimit</h3>
             <ul id="lossList" class="loss-list"></ul>
           </section>
         </aside>
@@ -173,11 +173,11 @@
     <section class="stage stage-government">
       <div class="stage-heading solution-heading">
         <div>
-          <span class="stage-kicker">Step 3</span>
-          <h2>Build the government as the solution</h2>
+          <span class="stage-kicker">Hapi 3</span>
+          <h2>Organizo qeverinë as the solution</h2>
           <p class="helper">
-            The policy package has already exposed its needs and weaknesses. Now organise the ministries
-            to improve policy coverage and close the implementation gap.
+            Paketa e politikave ka treguar tashmë nevojat dhe dobësitë e saj. Tani organizo ministritë
+            për të përmirësuar mbështetjen institucionale dhe për të ngushtuar hendekun e zbatimit.
           </p>
         </div>
         <div id="formationStatus"></div>
@@ -185,11 +185,11 @@
 
       <section class="panel formation-controls">
         <div>
-          <label for="formationSelect"><strong>Choose a government configuration</strong></label>
-          <p class="helper">Each formation changes how many institutions operate in protective, coordinating and transformative roles.</p>
+          <label for="formationSelect"><strong>Zgjidh konfigurimin e qeverisë</strong></label>
+          <p class="helper">Çdo formacion ndryshon mënyrën se si institucionet shpërndahen në role mbrojtëse, koordinuese dhe zhvillimore.</p>
         </div>
         <div class="formation-select-wrap">
-          <select id="formationSelect" aria-label="Government formation"></select>
+          <select id="formationSelect" aria-label="Konfigurimi i qeverisë"></select>
           <div id="formationDescription" class="small"></div>
         </div>
       </section>
@@ -197,8 +197,8 @@
       <div class="government-layout">
         <section class="panel field-panel">
           <div class="field-intro">
-            <strong>Starting institutions</strong>
-            <span class="small">Eleven institutions are active in the selected formation.</span>
+            <strong>Institucionet kryesore</strong>
+            <span class="small">Njëmbëdhjetë institucione janë aktive në formacionin e zgjedhur.</span>
           </div>
           <div id="footballField" class="football-field" aria-label="Government football formation"></div>
         </section>
@@ -207,8 +207,8 @@
           <section class="panel substitutes-panel">
             <div class="bench-heading">
               <div>
-                <h3>Substitutes</h3>
-                <p class="helper">Institutions not in the starting eleven remain available but contribute at reduced strength.</p>
+                <h3>Institucionet në pritje</h3>
+                <p class="helper">Institucionet që nuk janë pjesë e formacionit kryesor mbeten në dispozicion, por kontribuojnë me kapacitet të reduktuar.</p>
               </div>
               <span id="substituteCount" class="badge"></span>
             </div>
@@ -216,19 +216,19 @@
           </section>
 
           <section class="panel coverage-panel">
-            <h3>Policy coverage</h3>
+            <h3>Mbështetja institucionale</h3>
             <p class="helper">
-              The score shows whether the selected ministries and positions match the requirements
-              of each chosen policy.
+              Rezultati tregon nëse ministritë dhe pozicionet e zgjedhura përputhen me kërkesat
+              e secilës politikë.
             </p>
             <div id="coverageList" class="coverage-list"></div>
           </section>
 
           <section class="panel solution-note">
-            <span class="badge">Government as delivery system</span>
+            <span class="badge">Qeveria si sistem zbatimi</span>
             <p>
-              Changing the formation does not alter the policy's theoretical potential.
-              It changes how much of that potential can actually be implemented.
+              Ndryshimi i formacionit nuk e ndryshon potencialin teorik të politikës.
+              Ai ndryshon sa prej këtij potenciali mund të zbatohet realisht.
             </p>
           </section>
         </aside>
