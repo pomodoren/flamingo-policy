@@ -5,8 +5,8 @@ import {
   indicators,
   conditions,
   ministries,
-  formationSlots,
-  defaultFormation,
+  formations,
+  DEFAULT_FORMATION_ID,
   policies
 } from "./data.js";
 
@@ -24,11 +24,13 @@ import {
   policyTeamEffectiveness,
   policyCoverageLabel,
   validateFormation,
-  ministryById
+  ministryById,
+  substituteMinistries
 } from "./team.js";
 
 const selectedPolicies = new Set(["justice_reform", "education"]);
-const formation = { ...defaultFormation };
+let activeFormationId = DEFAULT_FORMATION_ID;
+let formation = { ...formations[activeFormationId].defaultFormation };
 
 function formatScore(value) {
   return Math.round(clamp(value));
@@ -98,11 +100,54 @@ function renderConditions() {
   }
 }
 
+
+function renderFormationSelector() {
+  const select = document.getElementById("formationSelect");
+  select.innerHTML = "";
+
+  for (const formationOption of Object.values(formations)) {
+    const option = document.createElement("option");
+    option.value = formationOption.id;
+    option.textContent = formationOption.name;
+    option.selected = formationOption.id === activeFormationId;
+    select.append(option);
+  }
+
+  select.onchange = () => {
+    activeFormationId = select.value;
+    formation = { ...formations[activeFormationId].defaultFormation };
+    renderAll();
+  };
+
+  document.getElementById("formationDescription").textContent =
+    formations[activeFormationId].description;
+}
+
+function renderSubstitutes() {
+  const substitutes = substituteMinistries(formation);
+
+  document.getElementById("substituteCount").textContent =
+    `${substitutes.length} waiting`;
+
+  document.getElementById("substitutesList").innerHTML = substitutes
+    .map(
+      ministry => `
+        <div class="substitute-chip">
+          <strong>${ministry.name}</strong>
+          <span>Capacity ${ministry.capacity}</span>
+        </div>
+      `
+    )
+    .join("");
+}
+
 function renderFormation() {
   const field = document.getElementById("footballField");
   field.innerHTML = "";
 
-  for (const slot of formationSlots) {
+  const slots = formations[activeFormationId].slots;
+
+  for (const slot of slots) {
     const wrapper = document.createElement("div");
     wrapper.className = `player-slot role-${slot.role}`;
     wrapper.style.left = `${slot.x}%`;
@@ -170,7 +215,7 @@ function renderCoverage() {
   }
 
   container.innerHTML = selected.map(policy => {
-    const effectiveness = policyTeamEffectiveness(formation, policy);
+    const effectiveness = policyTeamEffectiveness(activeFormationId, formation, policy);
     const label = policyCoverageLabel(effectiveness);
 
     return `
@@ -211,6 +256,7 @@ function renderBudget() {
 
 function renderSummary(year) {
   const teamMultiplier = overallTeamMultiplier(
+    activeFormationId,
     formation,
     selectedPolicies
   );
@@ -247,6 +293,7 @@ function renderSummary(year) {
 
 function renderMetrics(year) {
   const teamMultiplier = overallTeamMultiplier(
+    activeFormationId,
     formation,
     selectedPolicies
   );
@@ -290,6 +337,7 @@ function renderMetrics(year) {
 
 function renderLosses(year) {
   const teamMultiplier = overallTeamMultiplier(
+    activeFormationId,
     formation,
     selectedPolicies
   );
@@ -440,6 +488,7 @@ function drawRadar(svgId, axes, series) {
 
 function renderRadars(year) {
   const teamMultiplier = overallTeamMultiplier(
+    activeFormationId,
     formation,
     selectedPolicies
   );
@@ -515,6 +564,7 @@ function renderRadars(year) {
 function renderExplanation(year) {
   const cost = annualPolicyCost(selectedPolicies);
   const teamMultiplier = overallTeamMultiplier(
+    activeFormationId,
     formation,
     selectedPolicies
   );
@@ -564,7 +614,9 @@ function renderResults() {
 
 function renderAll() {
   renderPolicies();
+  renderFormationSelector();
   renderFormation();
+  renderSubstitutes();
   renderResults();
 }
 

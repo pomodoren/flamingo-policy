@@ -1,6 +1,6 @@
 import {
   ministries,
-  formationSlots,
+  formations,
   roleMultipliers,
   policies
 } from "./data.js";
@@ -9,11 +9,11 @@ export function ministryById(id) {
   return ministries.find(ministry => ministry.id === id);
 }
 
-export function slotById(id) {
-  return formationSlots.find(slot => slot.id === id);
+export function slotById(formationId, id) {
+  return formations[formationId]?.slots.find(slot => slot.id === id);
 }
 
-export function ministryPosition(formation, ministryId) {
+export function ministryPosition(formationId, formation, ministryId) {
   const entry = Object.entries(formation).find(
     ([, assignedMinistry]) => assignedMinistry === ministryId
   );
@@ -21,7 +21,7 @@ export function ministryPosition(formation, ministryId) {
   if (!entry) return { role: "bench", slotId: null };
 
   const [slotId] = entry;
-  const slot = slotById(slotId);
+  const slot = slotById(formationId, slotId);
 
   return {
     role: slot?.role || "bench",
@@ -29,33 +29,35 @@ export function ministryPosition(formation, ministryId) {
   };
 }
 
-export function ministryEffectiveStrength(formation, ministryId) {
+export function ministryEffectiveStrength(formationId, formation, ministryId) {
   const ministry = ministryById(ministryId);
   if (!ministry) return 0;
 
-  const position = ministryPosition(formation, ministryId);
+  const position = ministryPosition(formationId, formation, ministryId);
   const roleMultiplier = roleMultipliers[position.role] || roleMultipliers.bench;
 
   return (ministry.capacity / 100) * roleMultiplier;
 }
 
-export function supportingCoverage(formation, supportingMinistries) {
+export function supportingCoverage(formationId, formation, supportingMinistries) {
   if (!supportingMinistries.length) return 1;
 
   const total = supportingMinistries.reduce((sum, ministryId) => {
-    return sum + ministryEffectiveStrength(formation, ministryId);
+    return sum + ministryEffectiveStrength(formationId, formation, ministryId);
   }, 0);
 
   return total / supportingMinistries.length;
 }
 
-export function policyTeamEffectiveness(formation, policy) {
+export function policyTeamEffectiveness(formationId, formation, policy) {
   const mainStrength = ministryEffectiveStrength(
+    formationId,
     formation,
     policy.mainMinistry
   );
 
   const supportStrength = supportingCoverage(
+    formationId,
     formation,
     policy.supportingMinistries
   );
@@ -66,7 +68,7 @@ export function policyTeamEffectiveness(formation, policy) {
   );
 }
 
-export function overallTeamMultiplier(formation, selectedPolicyIds) {
+export function overallTeamMultiplier(formationId, formation, selectedPolicyIds) {
   const selectedPolicies = policies.filter(policy =>
     selectedPolicyIds.has(policy.id)
   );
@@ -74,7 +76,7 @@ export function overallTeamMultiplier(formation, selectedPolicyIds) {
   if (!selectedPolicies.length) return 1;
 
   const total = selectedPolicies.reduce((sum, policy) => {
-    return sum + policyTeamEffectiveness(formation, policy);
+    return sum + policyTeamEffectiveness(formationId, formation, policy);
   }, 0);
 
   return total / selectedPolicies.length;
@@ -97,4 +99,8 @@ export function validateFormation(formation) {
     isValid: duplicates.length === 0,
     duplicates: [...new Set(duplicates)]
   };
+}
+export function substituteMinistries(formation) {
+  const starters = new Set(Object.values(formation).filter(Boolean));
+  return ministries.filter(ministry => !starters.has(ministry.id));
 }

@@ -46,3 +46,17 @@ Open:
 ```text
 http://localhost:8000
 ```
+
+
+## Multiple government configurations
+
+Available configurations:
+
+- Balanced `4-3-3`
+- Social `4-4-2`
+- Development `3-4-3`
+- Reform `5-3-2`
+
+Changing the configuration resets the starting eleven to a formation-specific default.
+
+All ministries not assigned to a starting position appear on the **substitutes bench**. They remain available to the state but contribute at the reduced `bench` multiplier.

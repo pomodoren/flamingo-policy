@@ -183,16 +183,38 @@
         <div id="formationStatus"></div>
       </div>
 
+      <section class="panel formation-controls">
+        <div>
+          <label for="formationSelect"><strong>Choose a government configuration</strong></label>
+          <p class="helper">Each formation changes how many institutions operate in protective, coordinating and transformative roles.</p>
+        </div>
+        <div class="formation-select-wrap">
+          <select id="formationSelect" aria-label="Government formation"></select>
+          <div id="formationDescription" class="small"></div>
+        </div>
+      </section>
+
       <div class="government-layout">
         <section class="panel field-panel">
           <div class="field-intro">
-            <strong>Government formation</strong>
-            <span class="small">Move ministries between strategic roles using the selectors.</span>
+            <strong>Starting institutions</strong>
+            <span class="small">Eleven institutions are active in the selected formation.</span>
           </div>
           <div id="footballField" class="football-field" aria-label="Government football formation"></div>
         </section>
 
         <aside class="stack">
+          <section class="panel substitutes-panel">
+            <div class="bench-heading">
+              <div>
+                <h3>Substitutes</h3>
+                <p class="helper">Institutions not in the starting eleven remain available but contribute at reduced strength.</p>
+              </div>
+              <span id="substituteCount" class="badge"></span>
+            </div>
+            <div id="substitutesList" class="substitutes-list"></div>
+          </section>
+
           <section class="panel coverage-panel">
             <h3>Policy coverage</h3>
             <p class="helper">
